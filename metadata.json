@@ -1,0 +1,6 @@
+{
+  "name": "Jalsa Home Cleaning",
+  "description": "Professional home cleaning, deep cleaning, kitchen, bathroom, sofa, and move-in/move-out cleaning services with instant price calculation and WhatsApp booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

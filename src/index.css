@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-navy-950: #030d1c;
+  --color-navy-900: #051329;
+  --color-navy-800: #082042;
+  --color-navy-700: #0c2d5e;
+  --color-royal-600: #0052b8;
+  --color-royal-500: #0066e0;
+  --color-royal-400: #1b88ff;
+  --color-cyan-500: #00bce8;
+  --color-cyan-400: #29e3ff;
+  --color-cyan-300: #7aefff;
+  --color-ice-50: #f4f8fc;
+  --color-ice-100: #e8f1fa;
+  --color-ice-200: #d8e5f3;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 84px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth reveal states */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Price number pop */
+@keyframes pricePop {
+  0% {
+    opacity: 0.4;
+    transform: translateY(8px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-price-pop {
+  animation: pricePop 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Accordion smooth open/close */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+  opacity: 0;
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Subtle horizontal scrollbar hide for review carousel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle cyan shimmer effect on primary buttons */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.24) 48%,
+    transparent 76%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-shimmer:hover::after {
+  transform: translateX(120%);
+}
+
+/* Before image authentic grime/dull overlay for comparison slider */
+.before-filter-bungalow {
+  filter: sepia(0.32) saturate(0.55) brightness(0.76) contrast(0.9) blur(0.6px);
+}
+
+.before-filter-flat {
+  filter: sepia(0.24) saturate(0.45) brightness(0.74) contrast(0.86) blur(0.8px);
+}
+
+.before-filter-restaurant {
+  filter: sepia(0.38) saturate(0.42) brightness(0.72) contrast(0.88) blur(0.5px);
+}
+
+/* Subtle glowing pulse for active booking button */
+@keyframes btnGlow {
+  0%, 100% {
+    box-shadow: 0 0 14px rgba(0, 188, 232, 0.42), 0 10px 26px rgba(0, 102, 224, 0.38);
+  }
+  50% {
+    box-shadow: 0 0 26px rgba(41, 227, 255, 0.72), 0 12px 32px rgba(0, 112, 243, 0.55);
+  }
+}
+
+.animate-btn-glow {
+  animation: btnGlow 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-price-pop,
+  .animate-btn-glow {
+    animation: none !important;
+  }
+  .reveal-hidden {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
